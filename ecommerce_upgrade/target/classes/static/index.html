@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d5dfc">
+  <title>ShopEase — Modern Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" onclick="show('home');return false"><span class="brand-mark">S</span><span>ShopEase</span></a>
+  <nav class="nav">
+    <button class="nav-link active" data-page="home" onclick="show('home')">Home</button>
+    <button class="nav-link" data-page="products" onclick="show('products')">Shop</button>
+    <button class="nav-link" data-page="orders" onclick="show('orders')">Orders</button>
+    <button class="nav-link cart-link" data-page="cart" onclick="show('cart')">Cart <span id="cartBadge">0</span></button>
+    <button class="nav-link" data-page="login" onclick="show('login')">Account</button>
+    <button class="nav-link admin-link" data-page="admin" onclick="show('admin')">Admin</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">CURATED FOR YOU</span>
+        <h1>Shop smarter.<br><span>Live better.</span></h1>
+        <p>Discover quality products, simple shopping, and a beautiful experience built with ShopEase.</p>
+        <button class="primary-btn large" onclick="show('products')">Explore products <span>→</span></button>
+      </div>
+      <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span>NEW</span><strong>Fresh picks</strong><small>Updated every day</small></div></div>
+    </div>
+    <div class="section-heading"><div><span class="eyebrow">BROWSE</span><h2>Shop by category</h2></div></div>
+    <div id="categories" class="grid categories-grid"></div>
+  </section>
+
+  <section id="products" class="hidden">
+    <div class="section-heading"><div><span class="eyebrow">OUR STORE</span><h2>All products</h2><p>Find something you'll love.</p></div></div>
+    <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search products..." oninput="searchProducts()"></div></div>
+    <div id="productList" class="grid product-grid"></div>
+  </section>
+
+  <section id="detail" class="hidden"></section>
+
+  <section id="cart" class="hidden">
+    <div class="section-heading"><div><span class="eyebrow">YOUR BAG</span><h2>Shopping cart</h2></div></div>
+    <div id="cartList"></div>
+  </section>
+
+  <section id="login" class="hidden">
+    <div class="auth-card">
+      <div class="auth-copy"><span class="eyebrow">WELCOME BACK</span><h2>Your account</h2><p>Sign in to manage your cart and orders, or create a new account.</p></div>
+      <div class="form-card">
+        <input id="name" placeholder="Full name (for registration)">
+        <input id="email" type="email" placeholder="Email address">
+        <input id="password" type="password" placeholder="Password">
+        <div class="form-actions"><button class="primary-btn" onclick="register()">Create account</button><button class="secondary-btn" onclick="login()">Sign in</button></div>
+        <p id="authMsg" class="message"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="orders" class="hidden">
+    <div class="section-heading"><div><span class="eyebrow">HISTORY</span><h2>My orders</h2></div></div>
+    <div id="ordersList"></div>
+  </section>
+
+  <section id="admin" class="hidden">
+    <div class="section-heading"><div><span class="eyebrow">STORE MANAGEMENT</span><h2>Admin dashboard</h2><p>Add products with real image uploads and manage your catalogue.</p></div></div>
+    <div class="admin-layout">
+      <div class="admin-form card-panel">
+        <div class="panel-title"><div><h3>Add new product</h3><p>Fill in the details below.</p></div><span class="status-dot">● Ready</span></div>
+        <label>Product name<input id="aname" placeholder="e.g. Wireless Headphones"></label>
+        <div class="two-col"><label>Price (₹)<input id="aprice" type="number" min="0" step="0.01" placeholder="1999"></label><label>Stock<input id="astock" type="number" min="0" placeholder="50"></label></div>
+        <label>Category<select id="acat"><option value="">Select category</option></select></label>
+        <label>Description<textarea id="adesc" rows="4" placeholder="Tell customers about this product..."></textarea></label>
+        <label>Product image<div class="upload-box" id="dropZone"><input id="aimgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="previewImage(event)"><div id="uploadPlaceholder"><div class="upload-icon">↑</div><strong>Choose an image</strong><small>PNG, JPG, WEBP or GIF · max 5 MB</small></div><img id="imagePreview" class="image-preview hidden" alt="Selected product preview"></div></label>
+        <p id="uploadStatus" class="message"></p>
+        <button class="primary-btn full" onclick="addProduct()" id="addProductBtn">＋ Add product</button>
+      </div>
+      <div class="catalog-panel card-panel"><div class="panel-title"><div><h3>Your products</h3><p id="productCount">Loading catalogue...</p></div></div><div id="adminProducts"></div></div>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-brand"><span class="brand-mark">S</span> ShopEase</div><span>Modern shopping, made simple.</span><span>© 2026 ShopEase</span></footer>
+<script src="/js/script.js"></script>
+</body>
+</html>
